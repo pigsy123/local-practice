@@ -27,6 +27,7 @@
 node --version
 npm --version
 git --version
+```
 
 截图 S1：记录三条命令输出的版本号。
 ![S1](./images/S1.png)
