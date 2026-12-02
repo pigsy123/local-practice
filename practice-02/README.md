@@ -60,6 +60,8 @@ flowchart LR
 框架核心层：agent，智能体调度框架，依赖上面所有能力包；
 业务应用层：coding-agent，基于 agent 框架实现代码智能业务。
 图源说明：上面这段 Mermaid 代码就是可编辑源，复制到 Mermaid Live Editor、draw.io、PPT 都可以重新导出图片。
+
+
 四、问题回答
 Q1：根目录与子模块中的 npm run build 分别读取什么配置、执行什么工作？
 本项目是 pnpm/npm workspace monorepo。
@@ -69,9 +71,13 @@ Q1：根目录与子模块中的 npm run build 分别读取什么配置、执行
 根目录 npm run build
 读取：根目录package.json workspace 配置、根 tsconfig、turbo/nx（如果用 turbo）任务流水线；
 执行：批量按依赖拓扑顺序，依次调用每个子包的 build 脚本；自动保证被依赖包先构建；并行 / 串行构建所有 packages，整体一次性产出全部模块 dist。
+
+
 Q2：构建顺序和模块依赖有什么关系？相邻构建的模块是否一定互相依赖？
 关系：构建顺序遵循依赖拓扑序：被依赖模块优先构建。比如 schema 最先构建，然后 telemetry、ai 等，再构建 agent，最后 coding-agent。如果 A 依赖 B，B 必须先 build 完成，A 才能 build 成功，否则 A 找不到 B 的类型 / 产物。
 相邻构建模块不一定互相依赖。拓扑排序只是保证 “依赖在前”，调度器可以并行无依赖包；流水线输出日志里先后挨着的两个包，可能只是调度顺序相邻，不存在依赖关系。
+
+
 Q3：选择一条涉及至少三个模块的依赖路径，说明这些模块如何分工
 选择路径：coding-agent → agent → ai → schema
 schema（底层契约）：定义 LLM 请求、Agent 任务、工具调用的 JSON 结构、TS 类型。所有上层模块统一遵守这套消息格式，保证数据结构一致，起到协议约束作用。
