@@ -29,7 +29,7 @@ npm --version
 git --version
 
 截图 S1：记录三条命令输出的版本号。
-![S1](images/S1.png)
+![S1](./images/S1.png)
 
 任务二 下载课程仓库源码
 说明：本次仓库沿用第二次作业 fork 的小组仓库；如果已经拉取过源码，可跳过 clone，直接校验仓库信息。
@@ -46,14 +46,14 @@ git branch --show-current
 git rev-parse HEAD
 git status --short
 截图 S2：包含当前目录、远端仓库地址、当前分支、完整提交哈希值。
-![S2](images/S2.png)
+![S2](./images/S2.png)
 
 任务三 阅读配置，确认安装与编译的依据
 使用 VS Code 打开仓库根目录，查看下面文件：
 截图 S3-1：engines 字段
-![S3_1](images/S3_1.png)
+![S3_1](./images/S3_1.png)
 截图 S3-2：scripts.build 配置
-![S3_2](images/S3_2.png)
+![S3_2](./images/S3_2.png)
 
 问题回答
 Node.js 版本要求在哪里？
@@ -68,7 +68,7 @@ npm run build实际从哪里读取命令？
 powershell
 npm install --ignore-scripts
 截图 S4：截取安装完成的输出，区分警告和报错。
-![S4](images/S4.png)
+![S4](./images/S4.png)
 
 命令作用解释
 npm install：读取根目录package.json和package-lock.json，下载所有声明的依赖，在本地生成node_modules文件夹，同时关联 workspaces 里的本地子包。
@@ -92,7 +92,7 @@ node .\packages\coding-agent\dist\bundle\cli.js --version
 $LASTEXITCODE
 
 截图 S5：包含构建末尾日志、$LASTEXITCODE=0、Test-Path返回 True、版本号输出。
-![S5](images/S5.png)
+![S5](./images/S5.png)
 
 任务六 启动本地源码版本并完成一次会话
 1. 验证源码入口
@@ -108,7 +108,7 @@ powershell
 text
 请用一句话说明源码和编译产物的区别。只回答问题，不修改文件。
 截图 S6：包含启动命令、Pi 交互界面、自己的提问、模型返回的回答。
-![S6](images/S6.png)
+![S6](./images/S6.png)
 
 问题回答
 本次如何确保运行的是本地源码？源码入口与dist/bundle/cli.js入口分别适合什么场景？
