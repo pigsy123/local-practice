@@ -8,6 +8,7 @@
 本地启动 Pi：
 ```powershell
 node .\packages\coding-agent\dist\cli.js
+```
 输入指令：
 请用 read 工具读取当前目录的 handoff.txt，原样告诉我待办和启动命令。
 ```mermaid
